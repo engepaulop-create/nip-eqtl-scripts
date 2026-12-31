@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name         GERADOR DE RELATORIO SAP
-// @namespace    relatorio-fotografico
+// @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
 // @version      2.8
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
+// @author       PAULO PACHECO
 // @include      https://unifica.equatorialenergia.com.br:9202/sap/bc/gui/sap/its/webgui*
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
 // @require      https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js
@@ -11,13 +12,12 @@
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_setClipboard
-// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/gerador-relatorio-sap.user.js
-// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/gerador-relatorio-sap.user.js
 // @grant        GM_registerMenuCommand
-
-// @author       PAULO PACHECO MORAES
+// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/gerador-de-relatorio-sap.user.js
+// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/gerador-de-relatorio-sap.user.js
 // @noframes
 // ==/UserScript==
+
 
 (function () {
   'use strict';
