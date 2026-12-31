@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Voltar ao Topo
 // @namespace    https://example.com/
-// @version      1.3
+// @version      1.4
 // @description  Adiciona um botão arrastável com design personalizado para voltar ao topo da página e memoriza sua posição
 // @author       PAULO PACHECO
 // @match        http://*/*
@@ -26,14 +26,14 @@
         const savedLeft = localStorage.getItem('vm_top_button_left');
         const savedTop = localStorage.getItem('vm_top_button_top');
 
-        // Estilo base combinado com os botões de busca (37.5px, preto, borda vermelha)
+        // Estilo base combinado com os botões de busca (37.5px, magenta, borda branca)
         const estilosBase = {
             position: 'fixed',
             width: '37.5px',
             height: '37.5px',
             borderRadius: '50%',
-            backgroundColor: 'black',
-            border: '2px solid red',
+            backgroundColor: 'magenta',
+            border: '2px solid white',
             cursor: 'move',
             zIndex: '999999',
             display: 'none', // Controlado pelo evento de scroll
@@ -60,8 +60,8 @@
 
         Object.assign(botao.style, estilosBase);
 
-        botao.onmouseover = () => botao.style.backgroundColor = '#222';
-        botao.onmouseout = () => botao.style.backgroundColor = 'black';
+        botao.onmouseover = () => botao.style.backgroundColor = '#c800c8';
+        botao.onmouseout = () => botao.style.backgroundColor = 'magenta';
 
         // Lógica de Arrasto e Salvamento
         let agendandoClique = true;
