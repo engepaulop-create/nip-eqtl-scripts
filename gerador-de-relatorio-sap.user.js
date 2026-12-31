@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GERADOR DE RELATORIO SAP
 // @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
-// @version      2.9
+// @version      2.8
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
 // @author       PAULO PACHECO
 // @include      https://unifica.equatorialenergia.com.br:9202/sap/bc/gui/sap/its/webgui*
