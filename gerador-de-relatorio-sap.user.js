@@ -18,7 +18,6 @@
 // @noframes
 // ==/UserScript==
 
-
 (function () {
   'use strict';
 
