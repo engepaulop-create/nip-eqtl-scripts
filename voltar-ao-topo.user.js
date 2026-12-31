@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Voltar ao Topo
 // @namespace    https://example.com/
-// @version      1.4
+// @version      1.5
 // @description  Adiciona um botão arrastável com design personalizado para voltar ao topo da página e memoriza sua posição
 // @author       PAULO PACHECO
 // @match        http://*/*
@@ -20,31 +20,31 @@
 
         const botao = document.createElement('button');
         botao.id = 'vm-top-button';
-        botao.innerHTML = '<span style="color: white; font-size: 18px; line-height: 1;">↑</span>';
+        botao.innerHTML = '<span style="color: white; font-size: 18px; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.85);">↑</span>';
 
         // Recupera a posição salva do localStorage, se existir
         const savedLeft = localStorage.getItem('vm_top_button_left');
         const savedTop = localStorage.getItem('vm_top_button_top');
 
-        // Estilo base combinado com os botões de busca (37.5px, magenta, borda branca)
+        // Estilo base combinado com os botões de busca (37.5px, fundo transparente, borda branca)
         const estilosBase = {
             position: 'fixed',
             width: '37.5px',
             height: '37.5px',
             borderRadius: '50%',
-            backgroundColor: 'magenta',
-            border: '2px solid white',
+            backgroundColor: 'transparent',
+            border: '2px solid rgba(255, 255, 255, 0.85)',
             cursor: 'move',
             zIndex: '999999',
             display: 'none', // Controlado pelo evento de scroll
-            boxShadow: '0 3px 8px rgba(0,0,0,0.5)',
+            boxShadow: '0 3px 8px rgba(0,0,0,0.35)',
             alignItems: 'center',
             justifyContent: 'center',
             padding: '0',
             margin: '0',
             boxSizing: 'border-box',
             touchAction: 'none',
-            transition: 'background-color 0.2s'
+            transition: 'background-color 0.2s, border-color 0.2s'
         };
 
         // Se houver posição salva, aplica ela; senão, usa a padrão
@@ -60,8 +60,14 @@
 
         Object.assign(botao.style, estilosBase);
 
-        botao.onmouseover = () => botao.style.backgroundColor = '#c800c8';
-        botao.onmouseout = () => botao.style.backgroundColor = 'magenta';
+        botao.onmouseover = () => {
+            botao.style.backgroundColor = 'rgba(0, 0, 0, 0.28)';
+            botao.style.borderColor = '#ffffff';
+        };
+        botao.onmouseout = () => {
+            botao.style.backgroundColor = 'transparent';
+            botao.style.borderColor = 'rgba(255, 255, 255, 0.85)';
+        };
 
         // Lógica de Arrasto e Salvamento
         let agendandoClique = true;
