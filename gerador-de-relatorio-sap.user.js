@@ -3,7 +3,7 @@
 // @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
 // @version      2.8
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
-// @author       PACHECO
+// @author       PAULO PACHECO
 // @include      https://unifica.equatorialenergia.com.br:9202/sap/bc/gui/sap/its/webgui*
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
 // @require      https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js
