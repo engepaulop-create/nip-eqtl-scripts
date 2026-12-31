@@ -15,7 +15,7 @@
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/gerador-relatorio-sap.user.js
 // @grant        GM_registerMenuCommand
 
-// @author       PAULO PACHECO
+// @author       PAULO PACHECO MORAES
 // @noframes
 // ==/UserScript==
 
