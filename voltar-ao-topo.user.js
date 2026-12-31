@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Voltar ao Topo
 // @namespace    https://example.com/
-// @version      1.6
+// @version      1.7
 // @description  Adiciona um botão arrastável com design personalizado para voltar ao topo da página e memoriza sua posição
 // @author       PAULO PACHECO
 // @match        http://*/*
@@ -22,21 +22,17 @@
         botao.id = 'vm-top-button';
         botao.innerHTML = '<span style="color: white; font-size: 18px; line-height: 1;">↑</span>';
 
-        // Recupera a posição salva do localStorage, se existir
         const savedLeft = localStorage.getItem('vm_top_button_left');
         const savedTop = localStorage.getItem('vm_top_button_top');
 
-        // Estilo base combinado com os botões de busca (37.5px, magenta, borda branca)
         const estilosBase = {
             position: 'fixed',
             width: '37.5px',
             height: '37.5px',
             borderRadius: '50%',
-            backgroundColor: 'magenta',
-            border: '2px solid white',
             cursor: 'move',
-            zIndex: '999999',
-            display: 'none', // Controlado pelo evento de scroll
+            zIndex: '2147483647',
+            display: 'none',
             boxShadow: '0 3px 8px rgba(0,0,0,0.5)',
             alignItems: 'center',
             justifyContent: 'center',
@@ -47,7 +43,6 @@
             transition: 'background-color 0.2s'
         };
 
-        // Se houver posição salva, aplica ela; senão, usa a padrão
         if (savedLeft !== null && savedTop !== null) {
             estilosBase.left = savedLeft;
             estilosBase.top = savedTop;
@@ -60,10 +55,19 @@
 
         Object.assign(botao.style, estilosBase);
 
-        botao.onmouseover = () => botao.style.backgroundColor = '#c800c8';
-        botao.onmouseout = () => botao.style.backgroundColor = 'magenta';
+        const aplicarCorBase = () => {
+            botao.style.setProperty('background-color', '#ff00ff', 'important');
+            botao.style.setProperty('border', '2px solid #ffffff', 'important');
+            botao.style.setProperty('opacity', '1', 'important');
+        };
 
-        // Lógica de Arrasto e Salvamento
+        aplicarCorBase();
+
+        botao.onmouseover = () => {
+            botao.style.setProperty('background-color', '#c800c8', 'important');
+        };
+        botao.onmouseout = aplicarCorBase;
+
         let agendandoClique = true;
         botao.addEventListener('pointerdown', (e) => {
             agendandoClique = true;
@@ -72,7 +76,7 @@
             const offsetY = e.clientY - rect.top;
 
             const mover = (ev) => {
-                agendandoClique = false; // Cancela a ação de clique se o botão for movido
+                agendandoClique = false;
 
                 botao.style.left = `${ev.clientX - offsetX}px`;
                 botao.style.top = `${ev.clientY - offsetY}px`;
@@ -83,7 +87,6 @@
             const soltar = () => {
                 document.removeEventListener('pointermove', mover);
 
-                // Se o botão foi movido, salva a nova posição
                 if (!agendandoClique) {
                     localStorage.setItem('vm_top_button_left', botao.style.left);
                     localStorage.setItem('vm_top_button_top', botao.style.top);
@@ -94,7 +97,6 @@
             document.addEventListener('pointerup', soltar, { once: true });
         });
 
-        // Ação do Clique (Só rola se não tiver sido arrastado)
         botao.onclick = () => {
             if (!agendandoClique) return;
             window.scrollTo({
@@ -105,7 +107,6 @@
 
         document.body.appendChild(botao);
 
-        // Controla se o botão aparece ou some baseado na rolagem
         window.addEventListener('scroll', () => {
             botao.style.display = window.scrollY > 300 ? 'flex' : 'none';
         });
