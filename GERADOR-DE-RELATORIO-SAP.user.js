@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         GERADOR DE RELATORIO SAP 2.8
+// @name         GERADOR DE RELATORIO SAP 2.9
 // @namespace    relatorio-fotografico
 // @version      2.8
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
