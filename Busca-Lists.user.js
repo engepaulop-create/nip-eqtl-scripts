@@ -2,11 +2,11 @@
 // @name         Busca Lists
 // @namespace    Violentmonkey Scripts
 // @match        https://igneos.sharepoint.com/sites/201011700-Equatorial-MA/Lists/201011700_EquatorialMA%20%20Controle%20de%20projetos/*.aspx*
-// @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='white' stroke='%230078d4' stroke-width='4'/%3E%3Ccircle cx='28' cy='28' r='11' fill='none' stroke='%230078d4' stroke-width='5'/%3E%3Cpath d='M36 36L48 48' fill='none' stroke='%230078d4' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E
+// @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDc4ZDQiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4ZDQiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0zNiAzNkw0OCA0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3OGQ0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists.user.js
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists.user.js
 // @grant        none
-// @version      3.4
+// @version      3.5
 // @author       PAULO PACHECO
 // ==/UserScript==
 
@@ -41,7 +41,6 @@
         return;
     }
 
-    // Modal personalizado para inserção e busca
     function abrirModalBusca() {
         if (document.getElementById('modal-busca-inteligente')) return;
 
@@ -79,7 +78,6 @@
         overlay.appendChild(box);
         document.body.appendChild(overlay);
 
-        // Campo já focado: basta apertar Ctrl+V
         document.getElementById('input-notas-busca').focus();
 
         const processarBusca = (tipo) => {
@@ -98,7 +96,6 @@
                 const itens = entrada.split(/[\s,;\n\r]+/).map(n => n.trim()).filter(n => n && !isNaN(n));
 
                 if (itens.length) {
-                    // Adiciona a nota extra '0' ao final da lista para CCS e SGO
                     itens.push('0');
 
                     sessionStorage.setItem('busca_notas_pendente', JSON.stringify(itens));
@@ -154,7 +151,6 @@
 
         container.appendChild(btn);
 
-        // Arraste do botão
         container.addEventListener('pointerdown', (e) => {
             agendandoClique = true;
             const rect = container.getBoundingClientRect();
