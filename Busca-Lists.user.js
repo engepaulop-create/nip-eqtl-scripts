@@ -1,11 +1,11 @@
 // ==UserScript==
-// @name         Busca Lists test 2
+// @name         Busca Lists
 // @namespace    Violentmonkey Scripts
 // @match        https://igneos.sharepoint.com/sites/201011700-Equatorial-MA/Lists/201011700_EquatorialMA%20%20Controle%20de%20projetos/*.aspx*
 // @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists.user.js
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists.user.js
 // @grant        none
-// @version      3.2
+// @version      3.3
 // @author       PAULO PACHECO
 // ==/UserScript==
 
