@@ -17,12 +17,32 @@
 (function () {
     'use strict';
 
+    const ICONE_SVG_COR_BASE = '#ff00ff';
+    const ICONE_SVG_COR_HOVER = '#c800c8';
+
+    function montarIconeSvg(corFundo) {
+        const svg =
+            `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>` +
+            `<circle cx='32' cy='32' r='29' fill='${corFundo}' stroke='white' stroke-width='4'/>` +
+            `<path d='M32 48V18M19 30L32 17L45 30' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/>` +
+            `</svg>`;
+        return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+    }
+
     function criarBotao() {
         if (document.getElementById('vm-top-button')) return;
 
         const botao = document.createElement('button');
         botao.id = 'vm-top-button';
-        botao.innerHTML = '<span style="color: white; font-size: 18px; line-height: 1;">↑</span>';
+        botao.type = 'button';
+        botao.setAttribute('aria-label', 'Voltar ao topo');
+
+        const img = document.createElement('img');
+        img.src = montarIconeSvg(ICONE_SVG_COR_BASE);
+        img.alt = '';
+        img.draggable = false;
+        img.style.cssText = 'width: 100%; height: 100%; display: block; pointer-events: none; border-radius: 50%;';
+        botao.appendChild(img);
 
         const savedLeft = localStorage.getItem('vm_top_button_left');
         const savedTop = localStorage.getItem('vm_top_button_top');
@@ -42,7 +62,7 @@
             margin: '0',
             boxSizing: 'border-box',
             touchAction: 'none',
-            transition: 'background-color 0.2s'
+            transition: 'transform 0.15s ease'
         };
 
         if (savedLeft !== null && savedTop !== null) {
@@ -57,18 +77,19 @@
 
         Object.assign(botao.style, estilosBase);
 
-        const aplicarCorBase = () => {
-            botao.style.setProperty('background-color', '#ff00ff', 'important');
-            botao.style.setProperty('border', '2px solid #ffffff', 'important');
+        const aplicarEstiloBase = () => {
+            botao.style.setProperty('background-color', 'transparent', 'important');
+            botao.style.setProperty('border', 'none', 'important');
             botao.style.setProperty('opacity', '1', 'important');
+            img.src = montarIconeSvg(ICONE_SVG_COR_BASE);
         };
 
-        aplicarCorBase();
+        aplicarEstiloBase();
 
         botao.onmouseover = () => {
-            botao.style.setProperty('background-color', '#c800c8', 'important');
+            img.src = montarIconeSvg(ICONE_SVG_COR_HOVER);
         };
-        botao.onmouseout = aplicarCorBase;
+        botao.onmouseout = aplicarEstiloBase;
 
         let agendandoClique = true;
         botao.addEventListener('pointerdown', (e) => {
