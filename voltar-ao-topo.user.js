@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         Voltar ao Topo
 // @namespace    https://example.com/
-// @version      1.7
+// @version      1.9
 // @description  Adiciona um botão arrastável com design personalizado para voltar ao topo da página e memoriza sua posição
 // @author       PAULO PACHECO
+// @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23ff00ff' stroke='white' stroke-width='4'/%3E%3Cpath d='M32 48V18M19 30L32 17L45 30' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @match        http://*/*
 // @match        https://*/*
+// @homepageURL  https://github.com/engepaulop-create/nip-eqtl-scripts/blob/main/voltar-ao-topo.user.js
 // @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/voltar-ao-topo.user.js
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/voltar-ao-topo.user.js
 // @grant        none
