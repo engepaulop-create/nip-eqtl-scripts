@@ -2,10 +2,11 @@
 // @name         Busca Lists OC
 // @namespace    Violentmonkey Scripts
 // @match        https://igneos-my.sharepoint.com/personal/maria_furtado_nipdobrasil_com_br/Lists/201011700_EquatorialMA%20%20OREMENTO%20MODULAR/AllItems.aspx*
+// @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjkiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMwMDc4ZDQiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4ZDQiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0zNiAzNkw0OCA0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3OGQ0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjM0IiB5PSI0MSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzAwNzhkNCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDciIHk9IjU0IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5PQzwvdGV4dD48L3N2Zz4=
 // @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-lists-oc.user.js
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-lists-oc.user.js
 // @grant        none
-// @version      3.1
+// @version      3.2
 // @author       PAULO PACHECO
 // ==/UserScript==
 
