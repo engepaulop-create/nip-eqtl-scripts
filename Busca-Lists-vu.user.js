@@ -2,8 +2,8 @@
 // @name         Busca Lists VU
 // @namespace    Violentmonkey Scripts
 // @match        https://igneos-my.sharepoint.com/personal/maria_furtado_nipdobrasil_com_br/Lists/201011700_EquatorialMA%20%20OCLN%20%20VU/*
-// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/busca-Lists-vu.user.js
-// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/busca-Lists-vu.user.js
+// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists-vu.user.js
+// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Busca-Lists-vu.user.js
 // @grant        none
 // @version      3.1
 // @author       PAULO PACHECO
