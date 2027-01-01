@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Enter Turbo
 // @namespace    enter-turbo
-// @version      2.1
+// @version      2.2
 // @description  Escolha a quantidade no menu e clique no campo: dispara vários Enter
 // @match        *://*/*
+// @icon         data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='%2317324d' stroke='white' stroke-width='3'/%3E%3Cpath d='M22 14h26a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h4V18a4 4 0 0 1 4-4z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ctext x='24' y='27' fill='white' font-family='system-ui,sans-serif' font-size='10' font-weight='700'%3EEnter%3C/text%3E%3Cpath d='M44 31v9H23M29 35l-6 5 6 5' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E
 // @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Enter-turbo-user.js
 // @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Enter-turbo-user.js
 // @grant        GM_getValue
