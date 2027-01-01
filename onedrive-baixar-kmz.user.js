@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         OneDrive - Baixar .kmz e fechar aba
 // @namespace    http://tampermonkey.net/
-// @version      2.2
+// @version      2.3
 // @description  Clica em Baixar para arquivos .kmz e fecha a aba.
 // @match        https://*.sharepoint.com/*
 // @match        https://onedrive.live.com/*
