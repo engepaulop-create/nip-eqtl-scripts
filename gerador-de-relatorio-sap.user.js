@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         GERADOR DE RELATORIO SAP
 // @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
-// @version      3.7
-// @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
+// @version      3.9
+// @description  Baixe as fotos do SAP pelos links de uma nota CCS e gere o relatório fotográfico em PDF
 // @author       PAULO PACHECO
 // @icon         data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%231976d2%22%2F%3E%3Cpath%20d%3D%22M18%2014h24l8%208v31H18z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M42%2014v8h8%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2224%22%20width%3D%2244%22%20height%3D%2218%22%20rx%3D%223%22%20fill%3D%22%231976d2%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%3ESAP%3C%2Ftext%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2249%22%20r%3D%2210.5%22%20fill%3D%22%231258a2%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M16%2043v11m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E
 // @include      https://unifica.equatorialenergia.com.br:9202/sap/bc/gui/sap/its/webgui*
@@ -31,7 +31,7 @@
       * { box-sizing: border-box; font-family: system-ui, sans-serif; font-size: 13px; }
       button { cursor: pointer; border: 1px solid #1f2a7a; border-radius: 4px; padding: 7px 12px;
                background: #1f2a7a; color: #fff; }
-      button:disabled { opacity: .5; cursor: wait; }
+      button:disabled { opacity: .45; cursor: not-allowed; }
       button.sec { background: #fff; color: #1f2a7a; }
       #abrir { position: fixed; right: 16px; bottom: 76px; z-index: 2147483647; border-radius: 24px;
                padding: 12px 18px; font-weight: 600; cursor: grab; touch-action: none; user-select: none;
@@ -41,6 +41,9 @@
                 padding: 12px; background: #fff; color: #111; border: 1px solid #9aa7b5;
                 border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
       [hidden] { display: none !important; }
+      #abrir { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent;
+               line-height: 0; }
+      #abrir svg { display: block; pointer-events: none; }
       #barra { display: flex; justify-content: space-between; align-items: center; gap: 8px;
                margin-bottom: 8px; cursor: move; user-select: none; touch-action: none; font-weight: 600; }
       #controlesJanela { display: flex; gap: 6px; }
@@ -98,7 +101,7 @@
       #anterior { left: 12px; }
       #proxima { right: 12px; }
     </style>
-    <button id="abrir">Relatório PDF</button>
+    <button id="abrir" title="Relatório PDF" aria-label="Relatório PDF"><svg width="44" height="44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1976d2"/><path d="M18 14h24l8 8v31H18z" fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round"/><path d="M42 14v8h8" fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round"/><rect x="10" y="24" width="44" height="18" rx="3" fill="#1976d2"/><text x="32" y="38" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="900" text-anchor="middle">SAP</text><circle cx="16" cy="49" r="10.5" fill="#1258a2" stroke="white" stroke-width="1.5"/><path d="M16 43v11m-4-4 4 4 4-4" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div id="painel" hidden>
       <div id="barra">
         <span>Relatório fotográfico</span>
@@ -113,15 +116,15 @@
       <label for="links">Links das imagens (um por linha)</label>
       <textarea id="links" rows="3"></textarea>
       <div class="linha">
-        <button id="gerar">Baixar fotos</button>
-        <button id="denovo" hidden>Gerar PDF</button>
-        <button id="zip" hidden>Baixar ZIP</button>
-        <button id="parar" class="sec" hidden>Parar download</button>
-        <button id="limpar" class="sec">Limpar</button>
+        <button id="gerar" disabled>Baixar fotos</button>
+        <button id="denovo" disabled>Gerar PDF</button>
+        <button id="zip" disabled>Baixar ZIP</button>
+        <button id="limpar" class="sec" disabled>Limpar</button>
       </div>
       <div id="status" role="status"></div>
       <div id="leitura"></div>
-      <div class="linha"><button id="desfazer" class="sec" hidden>Desfazer remoção</button></div>
+      <div class="linha"><button id="desfazer" class="sec" hidden>Desfazer remoção</button>
+        <button id="parar" class="sec" hidden>Parar download</button></div>
       <div id="fotos"></div>
       <div id="semCoord" hidden>
         <span id="textoSemCoord" role="status"></span>
@@ -597,9 +600,18 @@
       $('fotos').appendChild(fig);
     });
     contarSemCoordenadas();
-    $('denovo').hidden = !fotos.length;
-    $('zip').hidden = !fotos.length;
+    atualizarBotoes();
     $('desfazer').hidden = !removidas.length;
+  }
+
+  let ocupado = false, linksBaixados = '';
+  // Deixa clicável somente o que pode ser usado no momento
+  function atualizarBotoes() {
+    const links = $('links').value;
+    const jaBaixado = fotos.length > 0 && !parado && links === linksBaixados;
+    $('gerar').disabled = ocupado || !lerLinks(links).length || jaBaixado;
+    $('denovo').disabled = $('zip').disabled = ocupado || !fotos.length;
+    $('limpar').disabled = ocupado || !(links || $('nota').value || fotos.length);
   }
 
   async function processar() {
@@ -613,8 +625,10 @@
     // Ordem alfabética do nome do arquivo, como na pasta usada pela planilha
     links.sort((a, b) => nomeDoArquivo(a).toUpperCase() < nomeDoArquivo(b).toUpperCase() ? -1 : 1);
 
-    const controles = ['gerar', 'limpar', 'nota', 'links', 'denovo', 'zip'].map($);
+    const controles = ['nota', 'links'].map($);
     controles.forEach(c => { c.disabled = true; });
+    ocupado = true;
+    linksBaixados = $('links').value;
     parado = false;
     $('parar').hidden = false;
     rodada++; // interrompe a verificação das fotos anteriores
@@ -665,12 +679,13 @@
         status(`Download interrompido: ${fotos.length} de ${links.length} foto(s) carregada(s).`);
       }
       $('erros').textContent = falhas.join('\n');
-      $('gerar').hidden = fotos.length > 0 && !parado; // volta a aparecer ao limpar
       verificarCoordenadas();
     } catch (e) {
       status('Erro ao carregar as fotos: ' + e.message);
     } finally {
       controles.forEach(c => { c.disabled = false; });
+      ocupado = false;
+      atualizarBotoes();
       $('parar').hidden = true;
     }
   }
@@ -745,6 +760,7 @@
   };
 
   $('gerar').onclick = processar;
+  ['nota', 'links'].forEach(id => $(id).addEventListener('input', atualizarBotoes));
   $('parar').onclick = pararDownload;
   $('zip').onclick = () => gerarZIP().catch(e => status('Erro ao gerar o ZIP: ' + e.message));
   // Correção feita à mão vale também para o PDF
@@ -786,11 +802,11 @@
     } catch (e) {
       status('Erro ao gerar o PDF: ' + e.message);
     } finally {
-      $('denovo').disabled = false;
+      atualizarBotoes();
     }
   };
   function limparTudo() {
-    $('gerar').hidden = false;
+    linksBaixados = '';
     rodada++;
     $('leitura').textContent = '';
     $('nota').value = '';
@@ -831,14 +847,14 @@
     }
     const links = lerLinks(texto).filter(u => /OFS_PHOTO[^/]*\.jpe?g$/i.test(u.split('?')[0]));
     // Não interfere se o painel foi fechado ou se já há algo no campo
-    if (!links.length || painel.hidden || $('gerar').disabled || $('links').value) return;
+    if (!links.length || painel.hidden || ocupado || $('links').value) return;
     $('links').value = links.join('\n');
     await processar();
   }
 
   function abrir() {
     // Não apaga se ainda houver um download em andamento
-    const livre = !$('gerar').disabled;
+    const livre = !ocupado;
     if (livre) limparTudo();
     $('painel').hidden = false;
     botao.hidden = true;
@@ -917,7 +933,7 @@
 
   // Pede confirmação antes de fechar ou recarregar a aba com fotos carregadas no painel
   window.addEventListener('beforeunload', e => {
-    if (painel.hidden || !(fotos.length || $('gerar').disabled)) return;
+    if (painel.hidden || !(fotos.length || ocupado)) return;
     e.preventDefault();
     e.returnValue = '';
   });
