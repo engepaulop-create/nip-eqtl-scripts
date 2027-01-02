@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         OneDrive - Baixar .kmz e fechar aba
-// @namespace    http://tampermonkey.net/
-// @version      2.4
+// @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
+// @version      2.5
 // @description  Clica em Baixar para arquivos .kmz e fecha a aba.
 // @match        https://*.sharepoint.com/*
 // @match        https://onedrive.live.com/*
