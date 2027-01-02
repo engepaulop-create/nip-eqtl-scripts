@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GERADOR DE RELATORIO SAP
 // @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
-// @version      3.0
+// @version      3.7
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
 // @author       PAULO PACHECO
 // @icon         data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%231976d2%22%2F%3E%3Cpath%20d%3D%22M18%2014h24l8%208v31H18z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M42%2014v8h8%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2224%22%20width%3D%2244%22%20height%3D%2218%22%20rx%3D%223%22%20fill%3D%22%231976d2%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22white%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22900%22%20text-anchor%3D%22middle%22%3ESAP%3C%2Ftext%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2249%22%20r%3D%2210.5%22%20fill%3D%22%231258a2%22%20stroke%3D%22white%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M16%2043v11m-4-4%204%204%204-4%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E
@@ -43,6 +43,8 @@
       [hidden] { display: none !important; }
       #barra { display: flex; justify-content: space-between; align-items: center; gap: 8px;
                margin-bottom: 8px; cursor: move; user-select: none; touch-action: none; font-weight: 600; }
+      #controlesJanela { display: flex; gap: 6px; }
+      #minimizar, #fechar { width: 32px; height: 32px; padding: 0; line-height: 1; }
       #painel.minimizado { width: 240px; }
       #painel.minimizado #barra { margin-bottom: 0; }
       #painel.minimizado #corpo { display: none; }
@@ -100,7 +102,10 @@
     <div id="painel" hidden>
       <div id="barra">
         <span>Relatório fotográfico</span>
-        <button id="minimizar" class="sec" title="Minimizar">–</button>
+        <span id="controlesJanela">
+          <button id="minimizar" class="sec" title="Minimizar">–</button>
+          <button id="fechar" class="sec" title="Fechar" aria-label="Fechar">✕</button>
+        </span>
       </div>
       <div id="corpo">
       <label for="nota">Número da nota</label>
@@ -109,14 +114,14 @@
       <textarea id="links" rows="3"></textarea>
       <div class="linha">
         <button id="gerar">Baixar fotos</button>
+        <button id="denovo" hidden>Gerar PDF</button>
+        <button id="zip" hidden>Baixar ZIP</button>
+        <button id="parar" class="sec" hidden>Parar download</button>
         <button id="limpar" class="sec">Limpar</button>
-        <button id="fechar" class="sec">Fechar</button>
       </div>
       <div id="status" role="status"></div>
       <div id="leitura"></div>
-      <div class="linha"><button id="denovo" hidden>Gerar PDF</button>
-        <button id="zip" hidden>Baixar ZIP</button>
-        <button id="desfazer" class="sec" hidden>Desfazer remoção</button></div>
+      <div class="linha"><button id="desfazer" class="sec" hidden>Desfazer remoção</button></div>
       <div id="fotos"></div>
       <div id="semCoord" hidden>
         <span id="textoSemCoord" role="status"></span>
@@ -195,23 +200,39 @@
   // Mesma regra da planilha: tira a extensão, "_" e "-" e os blocos só com números
   function legenda(nome) {
     const limpo = nome.toUpperCase().replace(/\.(JPE?G|PNG|BMP)$/, '');
-    const texto = limpo.split(/[_\- ]+|%20/).filter(p => p && !/^\d+$/.test(p)).join(' ') || limpo;
+    const texto = limpo.split(/[_\- ]+|%20/).filter(p => p && p !== 'UPLOAD' && !/^\d+$/.test(p)).join(' ') || limpo;
     return texto.replace(/\bOFS PHOTO EQ FOTO\b/, '').trim() || texto;
   }
 
   // ---------- Download ----------
+  // Downloads em andamento, para poder interromper
+  const ativos = new Set();
+  let parado = false;
+
   function baixar(url) {
     return new Promise((ok, erro) => {
-      GM_xmlhttpRequest({
+      let pedido = null, cancelar = null;
+      const fim = (acao, valor) => { ativos.delete(cancelar); acao(valor); };
+      cancelar = () => {
+        if (pedido && pedido.abort) pedido.abort();
+        fim(erro, new Error('interrompido'));
+      };
+      ativos.add(cancelar);
+      pedido = GM_xmlhttpRequest({
         method: 'GET',
         url,
         responseType: 'blob',
         timeout: 90000,
-        onload: r => (r.status === 200 ? ok(r.response) : erro(new Error('HTTP ' + r.status))),
-        onerror: () => erro(new Error('falha de conexão ou certificado')),
-        ontimeout: () => erro(new Error('tempo esgotado'))
+        onload: r => (r.status === 200 ? fim(ok, r.response) : fim(erro, new Error('HTTP ' + r.status))),
+        onerror: () => fim(erro, new Error('falha de conexão ou certificado')),
+        ontimeout: () => fim(erro, new Error('tempo esgotado'))
       });
     });
+  }
+
+  function pararDownload() {
+    parado = true;
+    [...ativos].forEach(cancelar => cancelar());
   }
 
   // Converte para JPEG e reduz o tamanho, para o PDF não ficar pesado
@@ -486,11 +507,18 @@
   async function gerarPDF() {
     if (!fotos.length) return status('Nenhuma foto no relatório.');
     if (!(await exigirNota())) return;
-    // Busca as coordenadas que ainda não foram lidas
-    const todas = [...fotos];
-    await lerCoordenadas(todas, n => status(`Lendo coordenadas: ${n} de ${todas.length}...`));
+    // Não espera o OCR: usa o que já foi lido e o GPS do arquivo, que é imediato
     const lista = [...fotos];
-    const semLeitura = lista.filter(f => !f.coord).length;
+    status('Gerando PDF...');
+    for (const f of lista) {
+      if (f.coord) continue;
+      const valor = await coordenadasExif(f.original).catch(() => '');
+      if (valor) {
+        f.coord = f.coord || { valor: formatar(valor), aviso: '' };
+        pintar(f);
+      }
+    }
+    const semLeitura = lista.filter(f => !temCoordenada(f)).length;
     const { jsPDF } = window.jspdf || globalThis.jspdf;
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const margem = 8, largura = 97, altura = 128, titulo = 7, topo = 30;
@@ -529,7 +557,7 @@
     });
 
     salvarArquivo(pdf.output('blob'), `Relatorio_Nota_${notaDasFotos}.pdf`);
-    status('PDF gerado.' + (semLeitura ? ` ${semLeitura} foto(s) sem leitura de coordenadas.` : ''));
+    status('PDF gerado.' + (semLeitura ? ` ${semLeitura} foto(s) saíram sem coordenadas.` : ''));
   }
 
   let atual = 0;
@@ -585,8 +613,10 @@
     // Ordem alfabética do nome do arquivo, como na pasta usada pela planilha
     links.sort((a, b) => nomeDoArquivo(a).toUpperCase() < nomeDoArquivo(b).toUpperCase() ? -1 : 1);
 
-    const controles = ['gerar', 'limpar', 'nota', 'links'].map($);
+    const controles = ['gerar', 'limpar', 'nota', 'links', 'denovo', 'zip'].map($);
     controles.forEach(c => { c.disabled = true; });
+    parado = false;
+    $('parar').hidden = false;
     rodada++; // interrompe a verificação das fotos anteriores
     $('leitura').textContent = '';
     fotos = [];
@@ -598,21 +628,25 @@
 
     try {
       // Baixa 6 fotos por vez, com até 3 tentativas; a ordem do relatório é mantida
-      const prontas = new Array(links.length);
-      let proxima = 0, feitas = 0;
+      let proxima = 0, feitas = 0, bytes = 0;
+      const comeco = Date.now();
       status(`Baixando ${links.length} foto(s)...`);
 
       async function trabalhador() {
-        while (proxima < links.length) {
+        while (!parado && proxima < links.length) {
           const i = proxima++;
           const nome = nomeDoArquivo(links[i]);
           for (let tentativa = 1; tentativa <= 3; tentativa++) {
             try {
               const original = await baixar(links[i]);
               const f = await preparar(original);
-              prontas[i] = { ...f, nome, original, legenda: legenda(nome) };
+              fotos.push({ ...f, nome, original, legenda: legenda(nome), ordem: i });
+              fotos.sort((a, b) => a.ordem - b.ordem);
+              bytes += original.size;
+              mostrarFotos();
               break;
             } catch (e) {
+              if (parado) return;
               if (tentativa === 3 || e.message === 'HTTP 404') {
                 falhas.push(`${nome}: ${e.message}`);
                 break;
@@ -624,17 +658,20 @@
       }
 
       await Promise.all([1, 2, 3, 4, 5, 6].map(trabalhador));
-      fotos = prontas.filter(Boolean);
       mostrarFotos();
-      status(`${fotos.length} foto(s) carregada(s), ${falhas.length} com erro` +
-             '');
+      status(`${fotos.length} foto(s) carregada(s), ${falhas.length} com erro — ` +
+             `${(bytes / 1048576).toFixed(1).replace('.', ',')} MB em ${Math.round((Date.now() - comeco) / 1000)} s`);
+      if (parado) {
+        status(`Download interrompido: ${fotos.length} de ${links.length} foto(s) carregada(s).`);
+      }
       $('erros').textContent = falhas.join('\n');
-      $('gerar').hidden = fotos.length > 0; // volta a aparecer ao limpar
+      $('gerar').hidden = fotos.length > 0 && !parado; // volta a aparecer ao limpar
       verificarCoordenadas();
     } catch (e) {
       status('Erro ao carregar as fotos: ' + e.message);
     } finally {
       controles.forEach(c => { c.disabled = false; });
+      $('parar').hidden = true;
     }
   }
 
@@ -692,6 +729,7 @@
     const ultima = removidas.pop();
     if (!ultima) return;
     ultima.forEach(r => fotos.splice(r.posicao, 0, r.foto));
+    fotos.sort((a, b) => a.ordem - b.ordem);
     mostrarFotos();
     status(`${fotos.length} foto(s) no relatório`);
   };
@@ -707,6 +745,7 @@
   };
 
   $('gerar').onclick = processar;
+  $('parar').onclick = pararDownload;
   $('zip').onclick = () => gerarZIP().catch(e => status('Erro ao gerar o ZIP: ' + e.message));
   // Correção feita à mão vale também para o PDF
   function gravarCampos(e) {
@@ -763,8 +802,10 @@
     status('');
     $('erros').textContent = '';
   }
-  $('limpar').onclick = limparTudo;
-  $('fechar').onclick = () => { $('painel').hidden = true; $('abrir').hidden = false; restaurar(); };
+  $('limpar').onclick = () => {
+    if (confirm('Limpar o relatório? A nota, os links e as fotos serão apagados.')) limparTudo();
+  };
+  $('fechar').onclick = () => { if (!confirm('Fechar o relatório? As fotos carregadas serão apagadas ao reabrir.')) return; pararDownload(); $('painel').hidden = true; $('abrir').hidden = false; restaurar(); };
 
   // ---------- Botão flutuante com memória de posição ----------
   const botao = $('abrir');
@@ -856,7 +897,7 @@
   $('minimizar').onclick = () => minimizar(!painel.classList.contains('minimizado'));
 
   barra.addEventListener('pointerdown', e => {
-    if (e.target === $('minimizar')) return;
+    if (e.target.closest('button')) return; // botões da barra não arrastam
     const r = painel.getBoundingClientRect();
     pega = { dx: e.clientX - r.left, dy: e.clientY - r.top };
     barra.setPointerCapture(e.pointerId);
