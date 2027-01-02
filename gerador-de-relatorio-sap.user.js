@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         GERADOR DE RELATORIO SAP
 // @namespace    https://github.com/engepaulop-create/nip-eqtl-scripts
-// @version      3.0
+// @version      3.1
 // @description  Baixa as fotos de uma nota pelos links e gera o relatório fotográfico em PDF
 // @author       PAULO PACHECO
+// @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJjIj48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjKSI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiMxOTc2ZDIiLz48cG9seWdvbiBmaWxsPSIjMTU2NWMwIiBwb2ludHM9IjE4LDEyIDQ2LDEyIDUwLDE2IDY0LDMwIDY0LDY0IDIyLDY0IDE4LDU4Ii8+PHBhdGggZD0iTTE4LDE0IEg0MiBMNTAsMjIgVjUzIEgxOCBaIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTQyLDE0IFYyMiBINTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48dGV4dCB4PSIzNCIgeT0iMzgiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI5MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHRleHRMZW5ndGg9IjM4IiBsZW5ndGhBZGp1c3Q9InNwYWNp付けてI00iPlNBUDwvdGV4dD48Y2lyY2xlIGN4PSIxNiIgY3k9IjQ5IiByPSIxMC41IiBmaWxsPSIjMTI1OGEyIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIGQ9Ik0xNiA0MyBWNTQgTTEyLDUwIEwxNiw1NCBMMjAsNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjwvc3ZnPg==
 // @include      https://unifica.equatorialenergia.com.br:9202/sap/bc/gui/sap/its/webgui*
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js
 // @require      https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js
