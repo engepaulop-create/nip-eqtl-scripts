@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SEPARAR NOTAS SGO
 // @namespace    separar-notas
-// @version      1.4
+// @version      1.5
 // @description  Extrai os números das notas, sem zeros à esquerda, sem repetir, em ordem crescente
 // @include      http://10.1.1.80:8083/*
 // @grant        GM_setClipboard
@@ -45,7 +45,12 @@
                  background: #fff; color: #111; border: 1px solid #9aa7b5; border-radius: 4px; }
       .linha { display: flex; gap: 8px; margin-bottom: 8px; }
       #status { min-height: 18px; }
+      #aviso { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+               padding: 10px 18px; border-radius: 6px; background: #1b7f3a; color: #fff; font-weight: 600;
+               box-shadow: 0 4px 14px rgba(0,0,0,.35); pointer-events: none; }
+      #aviso:empty { display: none; }
     </style>
+    <div id="aviso" role="status"></div>
     <button id="abrir">Separar notas</button>
     <div id="painel" hidden>
       <label for="entrada">Cole as linhas aqui</label>
@@ -139,7 +144,8 @@
   $('copiar').addEventListener('click', () => {
     if (!$('saida').value) return status('Nenhuma nota para copiar. Cole as linhas primeiro.');
     GM_setClipboard($('saida').value, 'text');
-    status('Notas copiadas');
+    fecharPainel();
+    avisar('Copiado!');
   });
 
   $('limpar').addEventListener('click', () => {
@@ -148,11 +154,20 @@
     $('entrada').focus();
   });
 
-  $('fechar').addEventListener('click', () => {
+  function fecharPainel() {
     $('painel').hidden = true;
     $('abrir').hidden = false;
     restaurar();
-  });
+  }
+  $('fechar').addEventListener('click', fecharPainel);
+
+  // Pop-up que some sozinho
+  let relogioAviso = null;
+  function avisar(texto) {
+    $('aviso').textContent = texto;
+    clearTimeout(relogioAviso);
+    relogioAviso = setTimeout(() => { $('aviso').textContent = ''; }, 2000);
+  }
 
   // Mostra somente na tela de gestão de obras (o site troca de tela sem recarregar)
   const naTelaCerta = () => location.hash.startsWith('#/gestaoObras');
