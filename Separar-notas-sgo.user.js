@@ -1,15 +1,15 @@
 // ==UserScript==
 // @name         SEPARAR NOTAS SGO
 // @namespace    separar-notas
-// @version      1.3
+// @version      1.4
 // @description  Extrai os números das notas, sem zeros à esquerda, sem repetir, em ordem crescente
 // @include      http://10.1.1.80:8083/*
-// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Separar-notas-sgo.user.js
-// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Separar-notas-sgo.user.js
 // @grant        GM_setClipboard
 // @grant        GM_registerMenuCommand
 // @grant        GM_setValue
 // @grant        GM_getValue
+// @updateURL    https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Separar-notas-sgo.user.js
+// @downloadURL  https://raw.githubusercontent.com/engepaulop-create/nip-eqtl-scripts/main/Separar-notas-sgo.user.js
 // @author       PAULO PACHECO
 // @noframes
 // ==/UserScript==
@@ -35,6 +35,7 @@
       #abrir { border-radius: 24px; padding: 12px 18px; font-weight: 600; cursor: grab;
                touch-action: none; user-select: none; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
       #abrir[hidden] { display: none; }
+      #abrir { height: 30px; padding: 0 16px; border-radius: 15px; font-weight: 500; line-height: 1; }
       button.sec { background: #fff; color: #1d4e89; }
       #painel { width: 340px; max-width: calc(100vw - 32px); padding: 12px; background: #fff;
                 color: #111; border: 1px solid #9aa7b5; border-radius: 6px;
